@@ -21,6 +21,11 @@ import com.huguesjohnson.dubbel.retailclerk.build.parameters.XmToEsfParameters;
 
 public class BuildInstructions{
 	/* ***********************************************************
+	* Full path
+	*********************************************************** */
+	public String fullPath;
+
+	/* ***********************************************************
 	* Base path
 	*********************************************************** */
 	public String basePath;

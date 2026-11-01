@@ -3,10 +3,31 @@
 package com.huguesjohnson.dubbel.retailclerk.build.parameters;
 
 public class AssemblyParameters{
+	public String name;
 	public String sourceDir;
 	public String assemblerExe;
 	public String[] assemblerOptions;
 	public String[] moduleOptions;
 	public String sourceFilePath;
 	public String outputFilePath;
+
+	/*
+	 * These are used to show these entries in a list
+	 * and determine if the list already contains an entry
+	 * so name is all I care about right now.
+	 */
+	
+	@Override
+	public String toString(){
+		if(this.name==null){return("");}
+		return(this.name);
+	}
+	
+	@Override
+	public boolean equals(Object obj){
+		if(obj==null){return(false);}
+		if((obj instanceof AssemblyParameters)==false){return(false);}
+		return(this.toString().equals(obj.toString()));
+	}
+	
 }
