@@ -6,8 +6,6 @@ public class Tile8x8{
 	public final static String newLine=System.lineSeparator();
 	public final static String asmLineStart="\tdc.l\t$";
 	public final static String rleLineStart="\tdc.b\t$";
-
-	
 	public int[][] pixels;
 	
 	public Tile8x8(){this.pixels=new int[8][8];}

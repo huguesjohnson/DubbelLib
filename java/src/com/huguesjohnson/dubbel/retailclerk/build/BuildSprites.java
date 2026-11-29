@@ -53,9 +53,9 @@ public abstract class BuildSprites extends BaseBuilder{
 			constantWriter.write("OBJ_NPC_BASE=$"+sprites.baseId.toUpperCase());
 			constantWriter.write(newLine);
 			//loop through all the sprites
-			for(int i=0;i<sprites.sprites.length;i++){
+			for(int i=0;i<sprites.sprites.size();i++){
 				id++; //increment id first
-				currentSprite=sprites.sprites[i];
+				currentSprite=sprites.sprites.get(i);
 				String spriteName=currentSprite.name.replace(" ","");
 				if(spriteNames.contains(spriteName)){
 					throw(new Exception("BuildSprites - Duplicate sprite name: "+spriteName));

@@ -24,6 +24,11 @@ public class AssemblyParameters{
 	}
 	
 	@Override
+	public int hashCode(){
+		return(this.toString().hashCode());
+	}
+
+	@Override
 	public boolean equals(Object obj){
 		if(obj==null){return(false);}
 		if((obj instanceof AssemblyParameters)==false){return(false);}

@@ -19,8 +19,8 @@ public class BuildActionTable extends BaseBuilder{
 		try{
 			//build lookup table for actions
 			HashMap<String,Integer> actionIdMap=new	HashMap<String,Integer>();
-			for(int actionId=0;actionId<actionTable.actions.length;actionId++){
-				actionIdMap.put(actionTable.actions[actionId],Integer.valueOf(actionId));
+			for(int actionId=0;actionId<actionTable.actions.size();actionId++){
+				actionIdMap.put(actionTable.actions.get(actionId),Integer.valueOf(actionId));
 			}
 			String writerPath=PathResolver.getAbsolutePath(basePath,actionTable.filePath);
 			FileUtils.mkdirs(writerPath);
@@ -41,7 +41,7 @@ public class BuildActionTable extends BaseBuilder{
 			builder.append(" ; total number of scenes");
 			builder.append(newLine);
 			builder.append("ACTION_COUNT=");
-			builder.append(NumberFormatters.toHexWord(actionTable.actions.length));
+			builder.append(NumberFormatters.toHexWord(actionTable.actions.size()));
 			builder.append(" ; total number of actions");
 			builder.append(newLine);
 			builder.append("DAY_COUNT=");
@@ -60,9 +60,9 @@ public class BuildActionTable extends BaseBuilder{
 			writer.write(newLine);
 			//now write the table
 			ArrayList<ActionTableEntry> entries=new ArrayList<ActionTableEntry>();
-			if((actionTable.entries!=null)&&(actionTable.entries.length>0)){
+			if((actionTable.entries!=null)&&(actionTable.entries.size()>0)){
 				//probably less efficient than ArrayList.addAll but 1000x less confusing code
-				entries.ensureCapacity(actionTable.entries.length);
+				entries.ensureCapacity(actionTable.entries.size());
 				for(ActionTableEntry a:actionTable.entries){entries.add(a);}
 				for(int day=0;day<actionTable.dayCount;day++){
 					writer.write(";---------------------------------------------------------------------------");
@@ -77,21 +77,21 @@ public class BuildActionTable extends BaseBuilder{
 						writer.write("; scene ");
 						writer.write(String.valueOf(scene));
 						writer.write(newLine);
-						for(int action=0;action<actionTable.actions.length;action++){
+						for(int action=0;action<actionTable.actions.size();action++){
 							writer.write("\tdc.l\t");
 							//see if we should use the default action
 							ActionTableEntry a=new ActionTableEntry();
 							a.day=day;
 							a.scene=sceneIDMap.get(sceneId);
-							a.action=actionTable.actions[action];
+							a.action=actionTable.actions.get(action);
 							int indexof=entries.indexOf(a);
 							if(indexof>=0){
 								writer.write(entries.get(indexof).label);
 							}else{
-								writer.write(actionTable.defaultLabels[action]);
+								writer.write(actionTable.defaultLabels.get(action));
 							}
 							writer.write(" ; ");
-							writer.write(actionTable.actions[action]);
+							writer.write(actionTable.actions.get(action));
 							writer.write(newLine);
 						}
 					}

@@ -40,6 +40,7 @@ import com.huguesjohnson.dubbel.file.FileUtils;
 import com.huguesjohnson.dubbel.retailclerk.build.MainBuild;
 import com.huguesjohnson.dubbel.retailclerk.build.objects.BuildInstructions;
 import com.huguesjohnson.dubbel.retailclerk.build.parameters.AssemblyParameters;
+import com.huguesjohnson.dubbel.swing.SwingUtil;
 
 public class RetailClerkBuildUI extends JFrame{
 	private static final long serialVersionUID=666136489L;
@@ -56,11 +57,11 @@ public class RetailClerkBuildUI extends JFrame{
 	private JTabbedPane tabbedPane;
 	//bottom section
 	private JTextArea logTextArea;
-	//controls for Paths tab
+	//controls for paths tab
 	private JTextField txtFullPath;
 	private JTextField txtBasePath;
 	private JTextField txtBackupPath;
-	//controls for Assembly parameters tab
+	//controls for assembly parameters tab
 	private JComboBox<AssemblyParameters> cmbAssemblyConfig;
 	private JTextField txtAssemblyName;
 	private JTextField txtAssemblySourceDir;
@@ -71,9 +72,21 @@ public class RetailClerkBuildUI extends JFrame{
 	private JTextField txtAssemblyModuleOptions;
 	private JButton btnAssemblySave;
 	private JButton btnAssemblyDelete;	
-		
+	//controls for header tab
+	private JTextField txtHeaderFilePath;
+	private JTextField txtHeaderCopyright;
+	private JTextField txtHeaderCartName;
+	private JTextField txtHeaderRomStart;
+	private JTextField txtHeaderRomEnd;
+	private JTextField txtHeaderRamStartEnd;
+	private JTextField txtHeaderSramType;
+	private JTextField txtHeaderSramStart;
+	private JTextField txtHeaderSramEnd;
+	private JTextField txtHeaderComment;		
+	
+	
 	public RetailClerkBuildUI(){
-		super("Retail Clerk Build UI 2026-11-01");
+		super("Retail Clerk Build UI 2026-11-28");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(1024,768);
 		setLocationRelativeTo(null);
@@ -178,8 +191,18 @@ public class RetailClerkBuildUI extends JFrame{
 				for(AssemblyParameters p:instructions.assembly){
 					this.cmbAssemblyConfig.addItem(p);
 				}
+				//write values to header panel
+				txtHeaderFilePath.setText(instructions.header.filePath);
+				txtHeaderCopyright.setText(instructions.header.copyright);
+				txtHeaderCartName.setText(instructions.header.cartName);
+				txtHeaderRomStart.setText(instructions.header.romStart);
+				txtHeaderRomEnd.setText(instructions.header.romEnd);
+				txtHeaderRamStartEnd.setText(instructions.header.ramStartEnd);
+				txtHeaderSramType.setText(instructions.header.sramType);
+				txtHeaderSramStart.setText(instructions.header.sramStart);
+				txtHeaderSramEnd.setText(instructions.header.sramEnd);
+				txtHeaderComment.setText(instructions.header.comment);
 				//TODO - write values to PackageParametersPanel
-				//TODO - write values to HeaderPanel
 				//TODO - write values to MemoryMapPanel
 				//TODO - write values to ConstantsPanel
 				//TODO - write values to PalettesPanel
@@ -244,13 +267,24 @@ public class RetailClerkBuildUI extends JFrame{
 		instructions.backupPath=txtBackupPath.getText();
 		//save values from AssemblyParametersPanel
 		int count=cmbAssemblyConfig.getItemCount();
-		instructions.assembly=new AssemblyParameters[count];
+		instructions.assembly=new ArrayList<AssemblyParameters>();
 		for(int i=0;i<count;i++){
-			instructions.assembly[i]=cmbAssemblyConfig.getItemAt(i);
+			instructions.assembly.add(cmbAssemblyConfig.getItemAt(i));
 		}
+		//save values from header panel
+		instructions.header.filePath=txtHeaderFilePath.getText();
+		instructions.header.copyright=txtHeaderCopyright.getText();
+		instructions.header.cartName=txtHeaderCartName.getText();
+		instructions.header.romStart=txtHeaderRomStart.getText();
+		instructions.header.romEnd=txtHeaderRomEnd.getText();
+		instructions.header.ramStartEnd=txtHeaderRamStartEnd.getText();
+		instructions.header.sramType=txtHeaderSramType.getText();
+		instructions.header.sramStart=txtHeaderSramStart.getText();
+		instructions.header.sramEnd=txtHeaderSramEnd.getText();
+		instructions.header.comment=txtHeaderComment.getText();
+
 		//TODO - save values from AssemblyParametersPanel
 		//TODO - save values from PackageParametersPanel
-		//TODO - save values from HeaderPanel
 		//TODO - save values from MemoryMapPanel
 		//TODO - save values from ConstantsPanel
 		//TODO - save values from PalettesPanel
@@ -310,20 +344,16 @@ public class RetailClerkBuildUI extends JFrame{
 		});
 	}
 
-	private void showErrorDialog(Exception x){
+	private void showErrorDialog(Throwable throwable){
 		StringWriter sw=new StringWriter();
-		x.printStackTrace(new PrintWriter(sw));
+		throwable.printStackTrace(new PrintWriter(sw));
 		JTextArea textArea=new JTextArea(sw.toString(),12,50);
 		textArea.setEditable(false);
+		appendLog(sw.toString());
 		JScrollPane scrollPane=new JScrollPane(textArea);
-		appendLog("Error: "+x.getMessage());
-		JOptionPane.showMessageDialog(
-			this,
-			scrollPane,
-			"Error: "+x.getMessage(),
-			JOptionPane.ERROR_MESSAGE
-		);
+		JOptionPane.showMessageDialog(this,scrollPane,"Error: "+throwable.getMessage(),JOptionPane.ERROR_MESSAGE);
 	}
+
 
 	/*
 	 * build tabs	
@@ -594,10 +624,124 @@ public class RetailClerkBuildUI extends JFrame{
 		return(new JPanel());//TODO
 	}	
 
-	private JPanel getHeaderPanel(){
-		return(new JPanel());//TODO
-	}	
+	/*
+	 * Header tab
+	 */
 
+	private JPanel getHeaderPanel(){
+		JPanel mainPanel=new JPanel(new GridBagLayout());
+		mainPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+		GridBagConstraints gbc=new GridBagConstraints();
+		gbc.insets=new Insets(4,4,4,4);
+		gbc.fill=GridBagConstraints.HORIZONTAL;
+		//row 1: file path
+		JLabel lblFilePath=new JLabel("File path:");
+		txtHeaderFilePath=new JTextField(255);
+		gbc.gridx=0;
+		gbc.gridy=0;
+		gbc.weightx=0.0;
+		mainPanel.add(lblFilePath,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderFilePath,gbc);
+		//row 2: copyright (max 16 + 2 for quotes)
+		JLabel lblCopyright=new JLabel("Copyright:");
+		txtHeaderCopyright=new JTextField(18);
+		SwingUtil.setMaxLengthFilter(txtHeaderCopyright,18);
+		gbc.gridx=0;
+		gbc.gridy=1;
+		gbc.weightx=0.0;
+		mainPanel.add(lblCopyright,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderCopyright,gbc);
+		//row 3: cart name (max 48 + 2 for quotes)
+		JLabel lblCartName=new JLabel("Cart name:");
+		txtHeaderCartName=new JTextField(50);
+		SwingUtil.setMaxLengthFilter(txtHeaderCartName,50);
+		gbc.gridx=0;
+		gbc.gridy=2;
+		gbc.weightx=0.0;
+		mainPanel.add(lblCartName,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderCartName,gbc);
+		//row 4: ROM start
+		JLabel lblRomStart=new JLabel("ROM start:");
+		txtHeaderRomStart=new JTextField(255);
+		gbc.gridx=0;
+		gbc.gridy=3;
+		gbc.weightx=0.0;
+		mainPanel.add(lblRomStart,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderRomStart,gbc);
+		//row 5: ROM end
+		JLabel lblRomEnd=new JLabel("ROM End:");
+		txtHeaderRomEnd=new JTextField(255);
+		gbc.gridx=0;
+		gbc.gridy=4;
+		gbc.weightx=0.0;
+		mainPanel.add(lblRomEnd,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderRomEnd,gbc);
+		//row 6: RAM start/end
+		JLabel lblRamStartEnd=new JLabel("RAM start/end:");
+		txtHeaderRamStartEnd=new JTextField(255);
+		gbc.gridx=0;
+		gbc.gridy=5;
+		gbc.weightx=0.0;
+		mainPanel.add(lblRamStartEnd,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderRamStartEnd,gbc);
+		//row 7: SRAM type
+		JLabel lblSramType=new JLabel("SRAM type:");
+		txtHeaderSramType=new JTextField(255);
+		gbc.gridx=0;
+		gbc.gridy=6;
+		gbc.weightx=0.0;
+		mainPanel.add(lblSramType,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderSramType,gbc);
+		//row 8: SRAM start
+		JLabel lblSramStart=new JLabel("SRAM start:");
+		txtHeaderSramStart=new JTextField(255);
+		gbc.gridx=0;
+		gbc.gridy=7;
+		gbc.weightx=0.0;
+		mainPanel.add(lblSramStart,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderSramStart,gbc);
+		//row 9: SRAM end
+		JLabel lblSramEnd=new JLabel("SRAM end:");
+		txtHeaderSramEnd=new JTextField(255);
+		gbc.gridx=0;
+		gbc.gridy=8;
+		gbc.weightx=0.0;
+		mainPanel.add(lblSramEnd,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderSramEnd,gbc);
+		//row 10: comment (max 40 + 2 for quotes)
+		JLabel lblComment=new JLabel("Comment:");
+		txtHeaderComment=new JTextField(42);
+		SwingUtil.setMaxLengthFilter(txtHeaderComment,42);
+		gbc.gridx=0;
+		gbc.gridy=9;
+		gbc.weightx=0.0;
+		mainPanel.add(lblComment,gbc);
+		gbc.gridx=1;
+		gbc.weightx=1.0;
+		mainPanel.add(txtHeaderComment,gbc);
+		//wrap in container panel to pin controls to top
+		JPanel containerPanel=new JPanel(new BorderLayout());
+		containerPanel.add(mainPanel,BorderLayout.NORTH);
+		return(containerPanel);
+	}
 
 	/*
 	 * finally, main

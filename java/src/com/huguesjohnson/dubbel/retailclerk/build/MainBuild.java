@@ -243,26 +243,26 @@ public class MainBuild{
 		*********************************************************** */
 		if(instructions.assembly!=null){
 			StringBuilder errSB=new StringBuilder();
-			for(int i=0;i<instructions.assembly.length;i++){
+			for(int i=0;i<instructions.assembly.size();i++){
 				//relative paths to absolute paths
-				String sourceDirPathAbs=PathResolver.getAbsolutePath(basePath,instructions.assembly[i].sourceDir);
-				String outputFilePathAbs=PathResolver.getAbsolutePath(sourceDirPathAbs,instructions.assembly[i].outputFilePath);
+				String sourceDirPathAbs=PathResolver.getAbsolutePath(basePath,instructions.assembly.get(i).sourceDir);
+				String outputFilePathAbs=PathResolver.getAbsolutePath(sourceDirPathAbs,instructions.assembly.get(i).outputFilePath);
 				FileUtils.mkdirs(outputFilePathAbs);//ensure this exists
 				//start building the command
 				StringBuilder cmd=new StringBuilder();
-				cmd.append(instructions.assembly[i].assemblerExe);
-				for(String option:instructions.assembly[i].assemblerOptions){
+				cmd.append(instructions.assembly.get(i).assemblerExe);
+				for(String option:instructions.assembly.get(i).assemblerOptions){
 					cmd.append(" ");
 					cmd.append(option);
 				}
 				cmd.append(" ");
-				cmd.append(instructions.assembly[i].outputFilePath);
-				for(String option:instructions.assembly[i].moduleOptions){
+				cmd.append(instructions.assembly.get(i).outputFilePath);
+				for(String option:instructions.assembly.get(i).moduleOptions){
 					cmd.append(" ");
 					cmd.append(option);
 				}
 				cmd.append(" ");
-				cmd.append(instructions.assembly[i].sourceFilePath);
+				cmd.append(instructions.assembly.get(i).sourceFilePath);
 				//now run the process
 				ProcessBuilder pb=new ProcessBuilder(new String[]{"sh","-c",cmd.toString()});
 				pb.directory(new File(sourceDirPathAbs));
@@ -283,11 +283,11 @@ public class MainBuild{
 		* Package
 		*********************************************************** */
 		if(instructions.packageParameters!=null){
-			for(int i=0;i<instructions.packageParameters.length;i++){
+			for(int i=0;i<instructions.packageParameters.size();i++){
 				ZipUtil.zip(
 						basePath,
-						instructions.packageParameters[i].includeFilePaths,
-						instructions.packageParameters[i].packagePath);
+						instructions.packageParameters.get(i).includeFilePaths,
+						instructions.packageParameters.get(i).packagePath);
 			}
 		}else{
 			messages.add("package not defined, skipping task.");

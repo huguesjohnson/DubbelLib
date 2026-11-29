@@ -21,7 +21,7 @@ public abstract class BuildPalette extends BaseBuilder{
 
 	@SuppressWarnings("resource") //resources are closed in finally block but Eclipse still warns
 	public static HashMap<String,PaletteMap> build(String basePath,PaletteParameters parameters) throws Exception{
-		PaletteMap[] paletteMap=parameters.paletteMap;
+		ArrayList<PaletteMap> paletteMap=parameters.paletteMap;
 		String includeFilePath=PathResolver.getAbsolutePath(basePath,parameters.includeFilePath);
 		HashMap<String,PaletteMap> returnMap=new HashMap<String,PaletteMap>();
 		FileWriter paletteWriter=null;
