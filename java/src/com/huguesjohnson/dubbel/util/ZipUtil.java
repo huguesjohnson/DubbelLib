@@ -5,6 +5,7 @@ package com.huguesjohnson.dubbel.util;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.util.List;
 import java.util.zip.CRC32;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -14,6 +15,12 @@ import com.huguesjohnson.dubbel.file.FileUtils;
 public abstract class ZipUtil{
 	private final static int BUFFER_LENGTH=1024;
 
+	public static boolean zip(String basePath,List<String> includeFilePaths,String archiveFileName) throws Exception{
+		String a[]=new String[includeFilePaths.size()];
+        a=includeFilePaths.toArray(a);
+		return(zip(basePath,a,archiveFileName));
+	}
+	
 	public static boolean zip(String basePath,String[] includeFilePaths,String archiveFileName) throws Exception{
 		boolean success=false;
 		ZipOutputStream zout=null;

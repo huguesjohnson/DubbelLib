@@ -15,6 +15,7 @@ import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Collections;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -533,8 +534,10 @@ public class RetailClerkBuildUI extends JFrame{
 		ap.sourceFilePath=txtAssemblySourceFile.getText();
 		ap.outputFilePath=txtAssemblyOutputPath.getText();
 		ap.assemblerExe=txtAssemblyExe.getText();
-		ap.assemblerOptions=txtAssemblyOptions.getText().split(" ");
-		ap.moduleOptions=txtAssemblyModuleOptions.getText().split(" ");
+		ap.assemblerOptions.clear();
+		Collections.addAll(ap.assemblerOptions,txtAssemblyOptions.getText().split(" "));
+		ap.moduleOptions.clear();
+		Collections.addAll(ap.moduleOptions,txtAssemblyModuleOptions.getText().split(" "));
 		int indexOf=-1;
 		int currentItem=0;
 		while((indexOf<0)&&(currentItem<cmbAssemblyConfig.getItemCount())){

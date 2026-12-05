@@ -2,9 +2,11 @@
 
 package com.huguesjohnson.dubbel.retailclerk.build.parameters;
 
+import java.util.ArrayList;
+
 public class PackageParameters{
 	public String name;
-	public String[] includeFilePaths;
+	public ArrayList<String> includeFilePaths;
 	public String packagePath;
 	
 	/*

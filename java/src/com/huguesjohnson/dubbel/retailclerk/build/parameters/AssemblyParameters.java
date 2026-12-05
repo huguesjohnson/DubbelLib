@@ -2,12 +2,14 @@
 
 package com.huguesjohnson.dubbel.retailclerk.build.parameters;
 
+import java.util.ArrayList;
+
 public class AssemblyParameters{
 	public String name;
 	public String sourceDir;
 	public String assemblerExe;
-	public String[] assemblerOptions;
-	public String[] moduleOptions;
+	public ArrayList<String> assemblerOptions;
+	public ArrayList<String> moduleOptions;
 	public String sourceFilePath;
 	public String outputFilePath;
 
