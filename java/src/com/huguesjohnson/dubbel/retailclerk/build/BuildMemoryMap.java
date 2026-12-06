@@ -35,11 +35,11 @@ public abstract class BuildMemoryMap extends BaseBuilder{
 			outputStreamWriter.write("MEM_START=$"+baseAddress+newLine);
 			String currentAddressHex=baseAddress;
 			long currentAddressInt=Long.valueOf(currentAddressHex,16);
-			for(int fileIndex=0;fileIndex<parameters.sourceFiles.length;fileIndex++){
-				sourceFile=PathResolver.getAbsolutePath(basePath,parameters.sourceFiles[fileIndex]);
+			for(int fileIndex=0;fileIndex<parameters.sourceFiles.size();fileIndex++){
+				sourceFile=PathResolver.getAbsolutePath(basePath,parameters.sourceFiles.get(fileIndex));
 				outputStreamWriter.write(";%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
 				outputStreamWriter.write(newLine);
-				outputStreamWriter.write("; source file: "+parameters.sourceFiles[fileIndex]);
+				outputStreamWriter.write("; source file: "+parameters.sourceFiles.get(fileIndex));
 				outputStreamWriter.write(newLine);
 				outputStreamWriter.write(";%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
 				outputStreamWriter.write(newLine);

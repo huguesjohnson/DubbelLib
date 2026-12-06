@@ -2,10 +2,11 @@
 
 package com.huguesjohnson.dubbel.retailclerk.build.parameters;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class MemoryMapParameters{
-	public String[] sourceFiles;
+	public ArrayList<String> sourceFiles;
 	public String destinationFile;
 	public String baseAddress;
 
@@ -18,11 +19,13 @@ public class MemoryMapParameters{
 		if(!Objects.equals(this.baseAddress,mmp.baseAddress)){return(false);}
 		if(this.sourceFiles!=null){
 			if(mmp.sourceFiles==null){return(false);}
-			int l=this.sourceFiles.length;
-			if(mmp.sourceFiles.length!=l){return(false);}
-			for(int i=0;i<i;i++){
-				if(!Objects.equals(this.sourceFiles[i],mmp.sourceFiles[i])){return(false);}
-			}
+			int l=this.sourceFiles.size();
+			if(mmp.sourceFiles.size()!=l){return(false);}
+			return(
+					(this.sourceFiles.containsAll(mmp.sourceFiles))&&
+					(mmp.sourceFiles.containsAll(this.sourceFiles))
+				);			
+
 		}else if(mmp.sourceFiles!=null){//one is null and the other is not
 			return(false);
 		}
