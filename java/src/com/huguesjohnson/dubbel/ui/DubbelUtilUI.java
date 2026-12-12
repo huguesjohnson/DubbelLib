@@ -239,7 +239,7 @@ public class DubbelUtilUI extends JFrame{
 		mainPanel.add(btnBrowseDest,gbc);
 		//row 3 - max bytes killswitch
 		JLabel lblMaxBytes=new JLabel("Max bytes:");
-		txtShuffleMaxBytes=new JTextField(String.valueOf(32 * 1024 * 1024),10);
+		txtShuffleMaxBytes=new JTextField(String.valueOf(34359738368L),10);
 		gbc.gridx=0;
 		gbc.gridy=2;
 		gbc.weightx=0.0;
