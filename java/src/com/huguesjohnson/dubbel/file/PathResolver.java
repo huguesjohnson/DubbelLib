@@ -13,6 +13,8 @@ import java.lang.String;
 import java.lang.StringBuffer;
 import java.util.StringTokenizer;
 
+import com.huguesjohnson.dubbel.util.StringUtil;
+
 public abstract class PathResolver{
 	public final static String PARENT_PATH="..";
 	public final static String SELF_PATH=".";
@@ -104,6 +106,7 @@ public abstract class PathResolver{
 	 * This has been tested on Windows, Linux, and MacOS.
 	 */
 	public final static String getAbsolutePath(String absolutePath,String relativePath){
+		absolutePath=StringUtil.ensureEndsWith(absolutePath,SEPARATOR);
 		// verify input parameters
 		if(absolutePath==null){
 			if(relativePath==null){

@@ -62,6 +62,12 @@ class TestPathResolver{
 		expectedResult="c:"+PathResolver.SEPARATOR+"folder2"+PathResolver.SEPARATOR+"file.txt";
 		actualResult=PathResolver.getAbsolutePath(absolutePath,relativePath);
 		assertEquals(expectedResult,actualResult);
+		
+		absolutePath="c:"+PathResolver.SEPARATOR+"folder1"+PathResolver.SEPARATOR+"sub-folder1";
+		relativePath=PathResolver.PARENT_PATH+PathResolver.SEPARATOR+PathResolver.PARENT_PATH+PathResolver.SEPARATOR+"folder2"+PathResolver.SEPARATOR+"file.txt";
+		expectedResult="c:"+PathResolver.SEPARATOR+"folder2"+PathResolver.SEPARATOR+"file.txt";
+		actualResult=PathResolver.getAbsolutePath(absolutePath,relativePath);
+		assertEquals(expectedResult,actualResult);
 	}	
 
 }
